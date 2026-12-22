@@ -1,0 +1,89 @@
+%% Creator: Inkscape 1.4.4 (dcaf3e7, 2026-05-05), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'service.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%%
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{801.75bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.13096352)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{service.pdf}}%
+    \put(0.11412535,0.10710945){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Authorize}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{service.pdf}}%
+    \put(0.11412535,0.07390084){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Two requests\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{service.pdf}}%
+    \put(0.11412535,0.04490178){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100,000 shots each\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{service.pdf}}%
+    \put(0.11412535,0.01590271){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}72 s grant + 2 s reserve\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{service.pdf}}%
+    \put(0.37043966,0.10710945){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Sample}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{service.pdf}}%
+    \put(0.37043966,0.07390084){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60,000 shots each\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{service.pdf}}%
+    \put(0.37043966,0.04490178){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}A complete, B short\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{service.pdf}}%
+    \put(0.37043966,0.01590271){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}First launch costs 44 s\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{service.pdf}}%
+    \put(0.62675398,0.10710945){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Reallocate}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{service.pdf}}%
+    \put(0.62675398,0.07390084){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Close A, extend B\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{service.pdf}}%
+    \put(0.62675398,0.04490178){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40,000 owed + 30,000 extra\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{service.pdf}}%
+    \put(0.62675398,0.01590271){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Next launch costs 26.5 s\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=13]{service.pdf}}%
+    \put(0.88306829,0.10710945){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Deliver}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=14]{service.pdf}}%
+    \put(0.88306829,0.07390084){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}A at 60,000 shots\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=15]{service.pdf}}%
+    \put(0.88306829,0.04490178){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}B at 130,000 shots\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=16]{service.pdf}}%
+    \put(0.88306829,0.01590271){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Carry 3.5 s forward\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

@@ -1,0 +1,4 @@
+data/** -text -whitespace
+results/study/** -text -whitespace
+*.py text eol=lf
+*.md text eol=lf

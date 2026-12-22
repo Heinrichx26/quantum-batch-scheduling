@@ -1,0 +1,36 @@
+table,column,label,unit,type,description
+calculations,calculation_id,Calculation identifier,,string,Unique identifier joining calculations and iterations.
+calculations,backend,Backend,,string,Public IBM backend name or AerSimulator.
+calculations,batch_timestamp,Batch timestamp,,datetime,Local timestamp assigned when the experiment batch was initialized; calculations from one sweep may share it.
+calculations,calculation_submitted_at,Calculation submission time,,datetime,ISO 8601 creation time of the first Runtime job with the applicable CET or CEST UTC offset.
+calculations,calculation_started_at,Calculation start time,,datetime,ISO 8601 execution-start time of the first Runtime job with the applicable CET or CEST UTC offset.
+calculations,calculation_finished_at,Calculation completion time,,datetime,ISO 8601 completion time of the final Runtime job with the applicable CET or CEST UTC offset.
+calculations,mapper,Fermion-to-qubit mapping,,category,JW P PF or PT as defined in README.
+calculations,optimizer,Classical optimizer,,category,COBYLA or SPSA.
+calculations,optimizer_max_iterations,Optimizer iteration ceiling,,integer,Configured upper bound; not the observed evaluation count.
+calculations,random_seed,Calculation random seed,,integer,Seed recorded for the calculation.
+calculations,nominal_shots,Nominal sampling budget,shot,integer,Sampling label mapped to Estimator precision.
+calculations,resilience_level,Runtime resilience level,,integer,Zero one or two.
+calculations,execution_strategy,Execution strategy,,category,Session single-job or not applicable.
+calculations,final_energy_hartree,Final VQE electronic energy,hartree,number,Optimizer-reported final result.
+calculations,absolute_energy_error_hartree,Final absolute energy error,hartree,number,Absolute difference between final and reference energy.
+calculations,objective_evaluations,Objective evaluations,,integer,Actual objective-function call count.
+calculations,session_duration_seconds,Session duration,second,number,Provider-reported session duration; empty for single-job and simulator calculations.
+calculations,total_quantum_time_seconds,Total quantum execution time,second,number,Sum of retained per-evaluation quantum times.
+iterations,calculation_id,Calculation identifier,,string,Foreign key to calculations.csv.
+iterations,evaluation_index,Objective evaluation index,,integer,One-based successful evaluation sequence.
+iterations,energy_hartree,Evaluation energy,hartree,number,Estimator expectation value at this evaluation.
+iterations,absolute_energy_error_hartree,Evaluation absolute energy error,hartree,number,Absolute difference between evaluation and reference energy.
+iterations,elapsed_wall_time_seconds,Evaluation elapsed wall time,second,number,Locally observed duration of this objective call.
+iterations,cumulative_elapsed_wall_time_seconds,Cumulative elapsed wall time,second,number,Cumulative sum within the calculation.
+iterations,quantum_time_seconds,Evaluation quantum execution time,second,number,Provider-reported quantum usage for this evaluation.
+iterations,cumulative_quantum_time_seconds,Cumulative quantum execution time,second,number,Cumulative sum within the calculation.
+circuits,mapper,Fermion-to-qubit mapping,,string,Primary key referenced by calculations.csv.
+circuits,mapping,Mapping definition,,string,Full name and symmetry-reduction level.
+circuits,num_qubits,Pre-transpilation qubit count,qubit,integer,Qubits after mapping and symmetry reduction.
+circuits,decomposed_depth,Pre-transpilation circuit depth,,integer,Ansatz depth after two decomposition passes.
+circuits,total_operations,Pre-transpilation operation count,operation,integer,Total ansatz operations after two decomposition passes.
+circuits,cx_gates,Pre-transpilation CX count,gate,integer,Two-qubit CX operations after two decomposition passes.
+backends,backend,Backend,,string,Primary key referenced by calculations.csv.
+backends,execution_target,Execution target,,category,IBM Quantum hardware or noisy Aer simulator.
+backends,processor_family,Processor family,,string,Public hardware architecture; empty for AerSimulator.

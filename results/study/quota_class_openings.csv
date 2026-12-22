@@ -1,0 +1,97 @@
+category,base,batch,size,training,eligible,loss_s,options
+Ethers and acetals,100000,0,10,227,False,0.0,57
+Ethers and acetals,100000,1,10,227,False,0.0,14
+Ethers and acetals,100000,2,9,227,False,0.0,14
+Ethers and acetals,250000,0,10,227,False,0.0,112
+Ethers and acetals,250000,1,10,227,False,0.0,122
+Ethers and acetals,250000,2,9,227,False,0.0,110
+Alkanes and cycloalkanes,100000,0,10,230,False,0.0,2
+Alkanes and cycloalkanes,100000,1,9,230,False,0.0,2
+Alkanes and cycloalkanes,100000,2,9,230,False,0.0,42
+Alkanes and cycloalkanes,250000,0,10,230,False,0.0,14
+Alkanes and cycloalkanes,250000,1,9,230,False,0.0,2
+Alkanes and cycloalkanes,250000,2,9,230,False,0.0,77
+Amides and lactams,100000,0,10,229,False,0.0,2
+Amides and lactams,100000,1,9,229,False,0.0,64
+Amides and lactams,100000,2,9,229,False,0.0,74
+Amides and lactams,250000,0,10,229,False,0.0,88
+Amides and lactams,250000,1,9,229,False,0.0,107
+Amides and lactams,250000,2,9,229,False,0.0,151
+Aldehydes and ketones,100000,0,10,227,False,0.0,12
+Aldehydes and ketones,100000,1,9,227,False,0.0,109
+Aldehydes and ketones,100000,2,9,227,False,0.0,2
+Aldehydes and ketones,250000,0,10,227,False,0.0,71
+Aldehydes and ketones,250000,1,9,227,False,0.0,122
+Aldehydes and ketones,250000,2,9,227,False,0.0,2
+Amines,100000,0,9,228,False,0.0,101
+Amines,100000,1,9,228,False,0.0,2
+Amines,100000,2,9,228,False,0.0,62
+Amines,250000,0,9,228,False,0.0,186
+Amines,250000,1,9,228,False,0.0,10
+Amines,250000,2,9,228,False,0.0,121
+Nitro compounds and N-oxides,100000,0,9,229,False,0.0,2
+Nitro compounds and N-oxides,100000,1,9,229,False,0.0,54
+Nitro compounds and N-oxides,100000,2,9,229,False,0.0,65
+Nitro compounds and N-oxides,250000,0,9,229,False,0.0,82
+Nitro compounds and N-oxides,250000,1,9,229,False,0.0,126
+Nitro compounds and N-oxides,250000,2,9,229,False,0.0,111
+Alkynes,100000,0,9,229,False,0.0,76
+Alkynes,100000,1,9,229,False,0.0,12
+Alkynes,100000,2,8,229,False,0.0,2
+Alkynes,250000,0,9,229,False,0.0,98
+Alkynes,250000,1,9,229,False,0.0,127
+Alkynes,250000,2,8,229,False,0.0,48
+Arenes and heteroarenes,100000,0,9,227,False,0.0,52
+Arenes and heteroarenes,100000,1,9,227,False,0.0,52
+Arenes and heteroarenes,100000,2,8,227,False,0.0,60
+Arenes and heteroarenes,250000,0,9,227,False,0.0,95
+Arenes and heteroarenes,250000,1,9,227,False,0.0,95
+Arenes and heteroarenes,250000,2,8,227,False,0.0,169
+Carboxylic acids,100000,0,9,231,False,0.0,78
+Carboxylic acids,100000,1,9,231,False,0.0,112
+Carboxylic acids,100000,2,8,231,False,0.0,12
+Carboxylic acids,250000,0,9,231,False,0.0,167
+Carboxylic acids,250000,1,9,231,False,0.0,156
+Carboxylic acids,250000,2,8,231,False,0.0,67
+Esters and lactones,100000,0,9,229,False,0.0,2
+Esters and lactones,100000,1,8,229,False,0.0,2
+Esters and lactones,100000,2,8,229,False,0.0,2
+Esters and lactones,250000,0,9,229,False,0.0,2
+Esters and lactones,250000,1,8,229,False,0.0,2
+Esters and lactones,250000,2,8,229,False,0.0,48
+Charged and zwitterionic molecules,100000,0,9,230,False,0.0,80
+Charged and zwitterionic molecules,100000,1,8,230,False,0.0,124
+Charged and zwitterionic molecules,100000,2,8,230,False,0.0,96
+Charged and zwitterionic molecules,250000,0,9,230,False,0.0,186
+Charged and zwitterionic molecules,250000,1,8,230,False,0.0,196
+Charged and zwitterionic molecules,250000,2,8,230,False,0.0,174
+Sulfur compounds,100000,0,9,229,False,0.0,25
+Sulfur compounds,100000,1,8,229,False,0.0,71
+Sulfur compounds,100000,2,8,229,False,0.0,35
+Sulfur compounds,250000,0,9,229,False,0.0,139
+Sulfur compounds,250000,1,8,229,False,0.0,83
+Sulfur compounds,250000,2,8,229,False,0.0,115
+Nitriles,100000,0,8,230,False,0.0,70
+Nitriles,100000,1,8,230,False,0.0,68
+Nitriles,100000,2,8,230,False,0.0,66
+Nitriles,250000,0,8,230,False,0.0,140
+Nitriles,250000,1,8,230,False,0.0,180
+Nitriles,250000,2,8,230,False,0.0,134
+Alcohols and phenols,100000,0,8,230,False,0.0,51
+Alcohols and phenols,100000,1,8,230,False,0.0,12
+Alcohols and phenols,100000,2,8,230,False,0.0,119
+Alcohols and phenols,250000,0,8,230,False,0.0,118
+Alcohols and phenols,250000,1,8,230,False,0.0,35
+Alcohols and phenols,250000,2,8,230,False,0.0,166
+Alkenes and dienes,100000,0,8,229,False,0.0,44
+Alkenes and dienes,100000,1,8,229,False,0.0,13
+Alkenes and dienes,100000,2,7,229,False,0.0,72
+Alkenes and dienes,250000,0,8,229,False,0.0,100
+Alkenes and dienes,250000,1,8,229,False,0.0,116
+Alkenes and dienes,250000,2,7,229,False,0.0,127
+Transition metal complexes,100000,0,3,241,False,0.0,2
+Transition metal complexes,100000,1,2,241,False,0.0,2
+Transition metal complexes,100000,2,2,241,False,0.0,2
+Transition metal complexes,250000,0,3,241,False,0.0,2
+Transition metal complexes,250000,1,2,241,False,0.0,2
+Transition metal complexes,250000,2,2,241,False,0.0,2
