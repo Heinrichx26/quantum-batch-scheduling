@@ -9,7 +9,10 @@ Use Python 3.11 in a fresh environment. The quick check and figures require only
 ~~~sh
 python -m pip install numpy==2.4.6 pandas==2.3.3 matplotlib==3.10.9
 python src/report.py
+python src/service_report.py
+python src/service_account_report.py
 python src/tsc_figures.py
+python src/service_figures.py
 ~~~
 
 The report verifies SHA-256 checksums, checks per-request deliveries against the batch ledger and recomputes the following averages from paired paths. Device seconds include a modeled charge of two seconds per logical launch. A negative saving means higher consumption.
@@ -21,7 +24,7 @@ The report verifies SHA-256 checksums, checks per-request deliveries against the
 
 Each average sums three stream means. Within each stream, the same measured histograms are shuffled twelve times and served in six batch orders. The gain over fixed service is 51.04% and 11.91%. The incremental gain over the better spending rule for the optimized opening is 3.16% and 2.11%.
 
-The plotting script reads archived tables and writes five vector plots under `article/figures`. Figure 2 is editable in `article/diagram/service.drawio`. In that directory, run `pdflatex service-complete.tex` to combine the Inkscape vector layers and text into the single-page `service-complete.pdf`.
+Both plotting scripts read archived tables and write six vector plots under `article/figures`. Figure 2 is editable in `article/diagram/service.drawio`. In that directory, run `pdflatex service-complete.tex` to combine the Inkscape vector layers and text into the single-page `service-complete.pdf`.
 
 ## Run the controller
 
@@ -79,11 +82,119 @@ The following programs take `pilot` or `full` as their last argument. For exampl
 
 The four sequential selection algorithms are in `efg.py`, `ddoa.py`, `transport.py` and `group_exploration.py`. They rank a common set of sixteen service policies. The beam search and annealing comparisons use the same opening objective in `quota_nominal.py`, with an independent bound in `audit_search.py`. The pricing transfer is in `quota_oacp.py`. These are implementations adapted to the service decisions in the paper.
 
+## Additional streams, inspection prices and delay
+
+The additional cohort comprises the other 359 molecules in the archive. The controller and the two search rules receive the same historical bank. The reserve policy can sample again before settlement. Each purchase must leave enough funds to complete every outstanding obligation if all short orders fail. The four source digests in `results/study/service/plan.csv` identify the files used in the confirmation.
+
+| Shots per request | Fixed | One-launch bound | Search with early check | Reserve | Feedback bound | Reserve savings vs. fixed |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100,000 | 76.42 | 79.25 | 100.11 | 101.36 | 110.50 | 2.15% |
+| 250,000 | 141.50 | 143.33 | 190.69 | 190.69 | 191.36 | 11.97% |
+
+Each row sums twelve stream means. At the smaller allocation, the reserve and search with the early check encounter a later arrival below one fee in 5 and 92 of 864 paired scenarios. The two rules tie in mean delivery at the larger allocation. If the account can deposit exactly the missing fee at a boundary, search with the early check reaches 102.18 at 100,000 shots after 2.55 seconds of deposits, while reservation reaches 101.39 after 0.12 seconds. The deposit replay records this regime separately. The delay calculation applies observed waiting times to a model of the device charges. The repeated scenarios keep molecules within their stream.
+
+The commands below write new results under `results/service`. Postprocessing uses local results when present and otherwise reads the published ledgers under `results/study/service`. Reports and figures always use the published ledgers. The confirmation and sensitivity files also include the three initial streams. Select volume labels starting with `extension` to obtain the twelve additional streams.
+
+~~~sh
+python src/service_reserve.py pilot
+python src/service_reserve.py full
+python src/service_plans.py pilot
+python src/service_plans.py full
+python src/service_trials.py pilot --workers 2
+python src/service_trials.py development
+python src/service_trials.py classes
+python src/service_trials.py confirm
+python src/service_trials.py sensitivity
+python src/service_openings.py pilot
+python src/service_openings.py full
+python src/service_peers.py pilot
+python src/service_peers.py full
+python src/service_frontier.py pilot
+python src/service_frontier.py full
+python src/service_timing.py pilot
+python src/service_timing.py full
+python src/service_turnaround.py pilot
+python src/service_turnaround.py full
+python src/service_renewal.py pilot --workers 2
+python src/service_renewal.py full --workers 5
+~~~
+
+## Contingent payments and historical continuation
+
+The fixed controller study precedes the joint policy analysis. The latter reuses the molecular measurements to compare operating decisions. It values released time and the risk of missing the next inspection on a common distribution of failures. In service_joint.py, the shared fee is active when at least one short order needs repair. The solver selects a discrete order per request. The verifier independently enumerates order combinations and optimizes their outcome probabilities. The final allocation in service_continuation.py uses the historical minimum credit for each attainable delivery count. Only the 245 historical molecules enter these continuation curves.
+
+At 100,000 shots the joint policy that closes after full prepayment delivers 102.04 requests in 70.13 launches across the original twelve streams. Reservation delivers 101.36 in 83.85. In the twelve random regroupings the corresponding averages are 100.51 in 68.58 and 102.18 in 81.92. Each regrouping reuses the measured histograms with new sample orders. The account study gives all three replenishment schedules a common incremental limit of two seconds per stream. Search with the early check uses 2.55 seconds of deposits on demand and reaches 102.18 deliveries across streams. Scheduling the entire 24 seconds over arrivals gives 101.51.
+
+The matched comparisons isolate the dependence model, the price of keeping access to an inspection and optional settlement after prepayment. Separately pricing the two risks gives the same deliveries on the 864 original paths at 100,000 shots. Removing only the jump in the continuation curve lowers deliveries from 102.04 to 100.49. A hard reserve of one fee gives 101.76. The variant with optional settlement reaches 101.75 on the first twelve random partitions, compared with 100.51 on closing immediately after prepayment. A further twelve partitions use new permutations of the same 359 measurement sets. The optional rule delivers 100.21 requests with 68.57 submissions, compared with 100.94 in 81.61 for reservation.
+
+The one-launch hindsight value gives an upper bound on delivery below the first fee. For the empirical distribution of paths, a lower bound on the share of optimal online gains requiring feedback is (reserve minus one-launch bound) divided by (reserve minus fixed). At 100,000 and 250,000 shots the bounds are 88.64% and 96.27%. The access study recomputes the minimum credit on 5,184 stream paths from 24 partitions of the same molecules. The lowest share bound across partitions is 82.09% at 100,000 shots, 89.01% at 150,000 and 93.41% at 250,000. These values measure access to within-batch feedback under the service guarantee.
+
+For the original groups, the joint policy with optional purchases saves time relative to reservation above 2.48 seconds of delay per avoided submission at 100,000 shots and 46.74 seconds at 250,000. Replaying the six delay traces saves 19.20 seconds and costs 337.11 seconds, respectively. The calculations include modeled device charges and measured computation on a single warm worker.
+
+The following commands check the pricing and allocation problems, run the comparisons, measure a single worker and replay the delay windows. The accounts comparison covers fixed, immediate, scheduled and contingent funding. The continuation and components comparisons use fixed credit. Regrouping tests 100,000, 150,000 and 250,000 shots. The delay script uses archived measurements of planning time, which vary across machines. It records seconds saved by the joint policy relative to reservation.
+
+~~~sh
+python src/service_joint_check.py pilot
+python src/service_joint_check.py full
+python src/service_continuation.py pilot
+python src/service_continuation.py full
+python src/service_accounts.py pilot accounts --workers 2
+python src/service_accounts.py full accounts
+python src/service_accounts.py pilot continuation --workers 2
+python src/service_accounts.py full continuation
+python src/service_accounts.py pilot components --workers 2
+python src/service_accounts.py full components
+python src/service_accounts.py pilot regroup --workers 2
+python src/service_accounts.py full regroup
+python src/service_dependence.py pilot
+python src/service_dependence.py full
+python src/service_dependence.py pilot --study settlement
+python src/service_dependence.py full --study settlement
+python src/service_dependence.py pilot --study recourse
+python src/service_dependence.py full --study recourse
+python src/service_accounts.py pilot transfer --workers 2
+python src/service_accounts.py full transfer
+python src/service_access.py pilot --workers 2
+python src/service_access.py full
+python src/service_worker.py pilot
+python src/service_worker.py full
+python src/service_worker.py pilot --joint
+python src/service_worker.py full --joint
+python src/service_worker.py pilot --recourse
+python src/service_worker.py full --recourse
+python src/service_joint_delay.py pilot
+python src/service_joint_delay.py full
+~~~
+
+## Projected energies and ordered graph records
+
+To recompute projected energies, download the four Hamiltonian files `fcidump.tar.bz2.part000` through `part003` from [Zenodo 24156730](https://doi.org/10.5281/zenodo.24156730) to `data/sqd`. The parser verifies their recorded checksums. The repository includes the postselected inputs. To check the raw sampling archive as well, place all 25 `lucj.tar.bz2.partNNN` files in the same folder and run `python src/service_archive.py samples pilot` followed by the full stage. That command verifies the additional histograms against the raw archive. The determinant projection uses the rightmost column of each spin sector for orbital zero and checks both sector encodings against Qiskit. Each matrix uses the delivered configurations prior to partitioning. The energy differences refer to these nested subspaces.
+
+~~~sh
+python src/service_archive.py integrals pilot
+python src/service_archive.py integrals full
+python src/service_projection.py
+python src/service_energy.py pilot
+python src/service_energy.py primary
+python src/service_energy.py extended
+~~~
+
+The graph study uses the optimal-angle measurements from [Google AI Quantum and Collaborators, Sycamore QAOA experimental data, version 2](https://doi.org/10.6084/m9.figshare.12597590.v2). The downloader retrieves about 1.12 GB from Figshare and checks the file digests. Raw measurements remain local. The parser reads the stored fields and verifies the mean and standard error on each circuit. The first five graph indices supply the historical bank and the next five supply the replay. The assignments and estimates use the same 925 evaluation records in stored order.
+
+~~~sh
+python src/sycamore_source.py pilot
+python src/sycamore_source.py full
+python src/service_endpoints.py pilot
+python src/service_endpoints.py full
+python src/service_graphs.py pilot
+python src/service_graphs.py full
+~~~
+
 ## Data and attribution
 
 - Julian Schuhmacher, Stefano Barison, Doriela Grabocka, Alberto Baiardi, Federico Zipoli, Patrick Ruch, Teodoro Laino and Matteo Manica (2026). *A Molecular Hamiltonian and Quantum-Hardware Samples Dataset for Sample-based Quantum Diagonalization*. [Zenodo 24156730](https://doi.org/10.5281/zenodo.24156730). The molecular metadata, postselection table and processed measurements in `data/sqd` are shared under the [Community Data License Agreement – Permissive 2.0](data/sqd/LICENSE.txt).
 - Julen Larrucea (2026). *Benchmark data for Accuracy-Cost Trade-offs for Reference VQE Calculations of H₂ on IBM Quantum Hardware*. [Zenodo 22018002](https://doi.org/10.5281/zenodo.22018002). The calculations, iterations and data dictionary in `data/vqe` are a subset of the source files under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The analysis pairs consecutive timing windows with modeled device charges.
 
-For Aachen, each processed file contains distinct accepted strings and their multiplicities. The remainder of the 1,500,000 shots per molecule represents invalid outcomes. Each half of an accepted string has half the active electron count. The first 13 archive parts supply 3 processing checks, 245 historical molecules, 61 development molecules and 92 evaluation molecules. Fez supplies 30 molecule and circuit-setting requests. The supplementary material specifies the permutations, circuit order and accounting convention.
+For Aachen, each processed file contains distinct accepted strings and their multiplicities. The remainder of the 1,500,000 shots per molecule represents invalid outcomes. Each half of an accepted string has half the active electron count. The first 13 archive parts supply 3 processing checks, 245 historical molecules, 61 development molecules and 92 initial evaluation molecules. The next 359 bring the total to 760 molecules. Fez supplies 30 molecule and circuit-setting requests. The supplementary material specifies the permutations, circuit order and accounting convention.
 
 The [MIT license](LICENSE) covers the software. The source data retain the terms above.

@@ -1,4 +1,7 @@
 data/** -text -whitespace
 results/study/** -text -whitespace
 *.py text eol=lf
+src/service_control.py -text whitespace=cr-at-eol
+src/service_trials.py -text whitespace=cr-at-eol
+src/service_plans.py -text whitespace=cr-at-eol
 *.md text eol=lf

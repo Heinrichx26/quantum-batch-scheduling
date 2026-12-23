@@ -1,0 +1,150 @@
+{
+  "doi": "10.5281/zenodo.24156730",
+  "files": [
+    {
+      "key": "lucj.tar.bz2.part005",
+      "checksum": "md5:bf09f9c9dc5ce680f261293b3ba69ead",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part003",
+      "checksum": "md5:5d93b2d6df9b6296a64b65abbd67901e",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part021",
+      "checksum": "md5:cf1377d37e97eb4bfed54b7d8d717758",
+      "size": 524288000
+    },
+    {
+      "key": "fcidump.tar.bz2.part002",
+      "checksum": "md5:d8a93d291fd284b502d12292f0b42181",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part012",
+      "checksum": "md5:7539fc44cda269862b9b99fab8b7b0c8",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part016",
+      "checksum": "md5:82a2632ee507a9c6bf2b4fc5c0953289",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part018",
+      "checksum": "md5:26c33f1abaf6bd014e7a004a07a74971",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part010",
+      "checksum": "md5:014d1d0b1f92895bb5bdb0371d66e19b",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part007",
+      "checksum": "md5:6d82a695f8961bd5947a01329d446cf7",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part011",
+      "checksum": "md5:7b5f0103263ef60aa248e3703ee6c115",
+      "size": 524288000
+    },
+    {
+      "key": "fcidump.tar.bz2.part001",
+      "checksum": "md5:01aa0533ea16810dba8634be7ef4a07f",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part002",
+      "checksum": "md5:40a8c0460beb30125b6410549b61977c",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part004",
+      "checksum": "md5:fb0b7c4777c4c1f169533d2dd6596830",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part009",
+      "checksum": "md5:a14f1f2d4538cab549ef7f65fb2cf874",
+      "size": 524288000
+    },
+    {
+      "key": "fcidump.tar.bz2.part000",
+      "checksum": "md5:106349beda1eee43e0b60f11ee26ada5",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part001",
+      "checksum": "md5:10e0e79b41aaa8d133ccc013450e7271",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part008",
+      "checksum": "md5:656db1812cc6b65a531fadff6764a20d",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part013",
+      "checksum": "md5:b357ebdda52e0ca07d78e9a22574eda4",
+      "size": 524288000
+    },
+    {
+      "key": "fcidump.tar.bz2.part003",
+      "checksum": "md5:10c3385889e5162793c4ea9eda945bfc",
+      "size": 512479778
+    },
+    {
+      "key": "lucj.tar.bz2.part014",
+      "checksum": "md5:60ea1ab59881558854c109cb6ed3c3ef",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part019",
+      "checksum": "md5:a33d7d4ef3bafe7ca5393977fd00563d",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part022",
+      "checksum": "md5:ef343fc8940cfb0faa4cb1e8a5090fec",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part000",
+      "checksum": "md5:ac9eb2200b227d82a3ed5595429915ee",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part006",
+      "checksum": "md5:52d87d7ff18cd20deb8164c8d0e36a23",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part023",
+      "checksum": "md5:4d91091b4f21d870224ebd24e1959ab2",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part015",
+      "checksum": "md5:58029478312dd6a390e76b8709d99af7",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part017",
+      "checksum": "md5:4e21097fb70600f0514dcb316a0a2e97",
+      "size": 524288000
+    },
+    {
+      "key": "lucj.tar.bz2.part024",
+      "checksum": "md5:4743a029c4d106977c519f576b2edaaa",
+      "size": 84784756
+    },
+    {
+      "key": "lucj.tar.bz2.part020",
+      "checksum": "md5:15ec0cdddcf630eb73e478c7395db8d9",
+      "size": 524288000
+    }
+  ]
+}

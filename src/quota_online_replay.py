@@ -32,14 +32,17 @@ def respond(samples, paid, due):
     return packets
 
 
-def serve(samples, features, base, balance, remaining, method, extra):
+def serve(samples, features, base, balance, remaining, method, extra, *, controller=None):
     n = len(samples)
     clock = allowance()[extra:] if method == "clock" else None
     due = np.zeros(n, dtype=int)
     received = [np.empty(0, dtype=np.int64) for _ in range(n)]
     seen, singleton = due.copy(), due.copy()
     start = perf_counter_ns()
-    process = schedule(features, base, balance, remaining, capped=method == "capped", clock=clock)
+    if controller is None:
+        process = schedule(features, base, balance, remaining, capped=method == "capped", clock=clock)
+    else:
+        process = controller(features, base, balance, remaining)
     jobs, cpu = 0, 0
     increment = next(process)
     while True:

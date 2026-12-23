@@ -2,5 +2,9 @@ __pycache__/
 .venv/
 .ruff_cache/
 results/replay/
+results/service/
+data/sycamore/
+data/sqd/fcidump/
+data/sqd/*.tar.bz2.part*
 article/figures/
 *.part

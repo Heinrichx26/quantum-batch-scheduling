@@ -14,6 +14,14 @@ ARCHIVE = ROOT / "results" / "study"
 REPLAY = ROOT / "results" / "replay"
 
 
+def service_input(name):
+    """Read the local replay when available, otherwise use the published ledger."""
+    local = ROOT / "results" / "service" / name
+    if local.is_file():
+        return local
+    return ARCHIVE / "service" / name
+
+
 def check_inputs():
     with (ROOT / "data" / "checksums.csv").open(encoding="utf8", newline="") as stream:
         for row in csv.DictReader(stream):
