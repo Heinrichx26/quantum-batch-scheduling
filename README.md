@@ -13,6 +13,7 @@ python src/service_report.py
 python src/service_account_report.py
 python src/tsc_figures.py
 python src/service_figures.py
+python src/service_limit_figure.py
 ~~~
 
 The report verifies SHA-256 checksums, checks per-request deliveries against the batch ledger and recomputes the following averages from paired paths. Device seconds include a modeled charge of two seconds per logical launch. A negative saving means higher consumption.
@@ -24,7 +25,7 @@ The report verifies SHA-256 checksums, checks per-request deliveries against the
 
 Each average sums three stream means. Within each stream, the same measured histograms are shuffled twelve times and served in six batch orders. The gain over fixed service is 51.04% and 11.91%. The incremental gain over the better spending rule for the optimized opening is 3.16% and 2.11%.
 
-Both plotting scripts read archived tables and write six vector plots under `article/figures`. Figure 2 is editable in `article/diagram/service.drawio`. In that directory, run `pdflatex service-complete.tex` to combine the Inkscape vector layers and text into the single-page `service-complete.pdf`.
+The three plotting scripts read stored tables and write seven vector plots under `article/figures`. Figure 8 shows combined minus search across three charges. The markers and bars show the mean and range over the same 24 arrival permutations at the quarter-allocation fee. Figure 2 is editable in `article/diagram/service.drawio`. In that directory, run `pdflatex service-complete.tex` to combine the Inkscape vector layers and text into the single-page `service-complete.pdf`.
 
 ## Run the controller
 
@@ -48,6 +49,22 @@ python src/quota_break_even.py full
 ~~~
 
 The full replay covers 1,296 stream paths, 3,888 batches and 39,744 request executions across the main, selective and delay-aware policies. Local processing times depend on the machine and warm-up state.
+
+## Limits on extra submissions
+
+With the controller dependencies installed, read the archived results with the first command. The remaining commands check both recursions against direct enumeration and replay the measured prefixes with the same stream budgets. Each pilot covers a small subset. Full replays write to `results/service`.
+
+~~~sh
+python src/service_launch_limits.py report
+python src/service_launch_check.py pilot
+python src/service_launch_check.py full
+python src/service_launch_limits.py pilot
+python src/service_launch_limits.py full --workers 4
+python src/service_launch_limits.py pilot --regrouped
+python src/service_launch_limits.py full --regrouped --workers 4
+~~~
+
+The archive contains 1,728 original and 5,184 regrouped paths. Limit zero permits only prepaid orders. The online rules use at most one follow-up per batch. The pathwise bound allows an unused repair slot to carry forward. At 250,000 shots the one-slot upper bound and three-slot lower bound on the share of optimal feedback gain are 91.60% (rounded up) and 96.70% (rounded down) on the original streams. Across 24 regroupings of the same molecules the pooled three-slot lower bound rounds to 91.24%. Two individual bounds reach 95%. The limited reserve opening uses the full remaining horizon. The settlement sets aside one fee for each later batch up to the number of slots left after a follow-up, with the half-completion exception.
 
 ## Recompute path bounds and comparisons
 
@@ -188,7 +205,29 @@ python src/service_endpoints.py pilot
 python src/service_endpoints.py full
 python src/service_graphs.py pilot
 python src/service_graphs.py full
+python src/service_graph_limits.py pilot
+python src/service_graph_limits.py full
+python src/service_graph_regrouped.py pilot
+python src/service_graph_regrouped.py full
+python src/service_graph_switch.py pilot
+python src/service_graph_switch.py full
 ~~~
+
+To verify the archived submission limits without downloading graph records, run the following commands with the controller dependencies installed.
+
+~~~sh
+python src/service_graph_limits.py report
+python src/service_graph_regrouped.py report
+python src/service_graph_switch.py report
+~~~
+
+Each of the five streams has 185 circuits in 19 batches. The original grid covers both tasks, three allocations, three charges and limits from zero to 19 (1,800 stream settings). The arrival study permutes each stream 24 times at a quarter-allocation fee and limits of 0, 1, 2, 5 and 19 (3,600 settings). Both studies preserve the order of shots within each circuit. The report sums across streams before averaging over permutations.
+
+The protected and independent columns use fixed service after exhausting follow-ups. The reserve_buy and search_buy columns allow prepaid supplements at that point or below one fee of credit. The combined rule uses the largest of five historical crossing times with 5% slack for short orders and buys affordable extras in the same submission. Deferred commits the extras but sends them with any repairs. Cancel drops pending extras on completed requests. Every rule uses its own resulting state at the next arrival. The saved column counts avoidable launches holding the deferred decisions fixed. Suffixes _spent and _extra denote charges in shot units (including fees) and actual extra submissions.
+
+For the 16,384-shot precision task at two slots per stream, combined averages 759.50 deliveries, search with prepayment 738.83 and cancellation 746.25. At five slots, search with prepayment averages 10.75 more deliveries than combined. These contrasts reuse the same 925 records.
+
+The policy choice in `graph_switch.csv` uses five validation streams. Each holds out one historical graph index and uses the other four as matches. Select by total deliveries, lower charge, then smaller threshold. Zero chooses combined and 19 chooses search whenever inspection is affordable. The switch uses search when remaining batches divided by unused slots is at most the chosen threshold. With no slots or insufficient credit, both rules prepay. The static choice compares only the endpoints. Evaluation uses all five historical matches and holds the choices fixed across every arrival permutation. At 16,384 shots and a 4,096-shot charge for precision, the static choice selects combined for limits 1 through 3 and search for 4 through 19. The script checks both endpoints against the archived counts, charges and submission counts.
 
 ## Data and attribution
 
