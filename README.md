@@ -1,6 +1,19 @@
-# Quantum batch scheduling
+# Online Resource Allocation With Delivery Guarantees for Quantum Cloud Services
 
-A cloud service assigns a fixed number of circuit executions (shots) to each request. A request needs distinct configurations that pass electron-count checks. A customer who reaches the target early releases unused time. The scheduler must preserve the configurations each customer would receive under the original allocation, including when a second submission becomes necessary.
+A quantum cloud service assigns each request a budget of circuit executions (shots). If a request finishes early, the service can spend the unused processor time on other requests. Each follow-up submission incurs a charge. The online policy reserves credit for these charges and preserves the ordered list of configurations each customer would receive under a fixed allocation.
+
+## Main results
+
+**Molecular requests.** On 538.5 million measurements from 359 molecules, the target was 2,000 distinct configurations that passed the electron-count checks. Each entry below sums the mean number of completed requests across 12 streams in the original grouping. The gains use the unrounded means in [the replay records](results/study/service/confirm.csv).
+
+| Shots per request | Fixed allocation | Reserve policy | Gain in completions |
+| ---: | ---: | ---: | ---: |
+| 100,000 | 76.42 | 101.36 | 32.64% |
+| 250,000 | 141.50 | 190.69 | 34.77% |
+
+At 250,000 shots, retaining 95% of the optimal gain from feedback required at least two follow-ups per stream of three batches in this grouping. Three were sufficient. The [follow-up limits table](results/study/service/launch_limits.csv) records the online and upper-bound results for each stream.
+
+**Graph circuits.** For 925 circuits, each request had a budget of 16,384 shots and each submission cost the equivalent of 4,096 shots. Across [24 arrival orders](results/study/service/graph_regrouped.csv), the policy that ordered extra shots up front met the precision target for 20.67 more requests on average than optimized search with two follow-ups per stream. With five follow-ups, optimized search led by 10.75 requests.
 
 ## Check the reported comparisons
 
@@ -16,7 +29,11 @@ python src/service_figures.py
 python src/service_limit_figure.py
 ~~~
 
-The report verifies SHA-256 checksums, checks per-request deliveries against the batch ledger and recomputes the following averages from paired paths. Device seconds include a modeled charge of two seconds per logical launch. A negative saving means higher consumption.
+The first command after installation verifies the input checksums and compares individual deliveries with the batch ledger. The next two reports cover the 359-molecule cohort, graph circuits, and account balances. The plotting commands read the archived results.
+
+### Initial evaluation on 92 molecules
+
+The following averages come from the three initial streams of 92 molecules in total. Device seconds include a modeled charge of two seconds per logical launch. A negative saving means higher consumption.
 
 | Shots per request | Fixed completions | Best optimized opening | Online completions | Device seconds saved versus fixed |
 | ---: | ---: | ---: | ---: | ---: |
@@ -99,9 +116,9 @@ The following programs take `pilot` or `full` as their last argument. For exampl
 
 The four sequential selection algorithms are in `efg.py`, `ddoa.py`, `transport.py` and `group_exploration.py`. They rank a common set of sixteen service policies. The beam search and annealing comparisons use the same opening objective in `quota_nominal.py`, with an independent bound in `audit_search.py`. The pricing transfer is in `quota_oacp.py`. These are implementations adapted to the service decisions in the paper.
 
-## Additional streams, inspection prices and delay
+## Evaluation on 359 molecules, inspection prices and delay
 
-The additional cohort comprises the other 359 molecules in the archive. The controller and the two search rules receive the same historical bank. The reserve policy can sample again before settlement. Each purchase must leave enough funds to complete every outstanding obligation if all short orders fail. The four source digests in `results/study/service/plan.csv` identify the files used in the confirmation.
+The 359 molecules in the main results come from the remaining measurements in the molecular archive. The controller and the two search rules receive the same historical bank. The reserve policy can sample again before settlement. Each purchase must leave enough funds to complete every outstanding obligation if all short orders fail. The four source digests in `results/study/service/plan.csv` identify the files used in the confirmation.
 
 | Shots per request | Fixed | One-launch bound | Search with early check | Reserve | Feedback bound | Reserve savings vs. fixed |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
